@@ -1,1 +1,197 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISSIONpossible – kattintható prototípus</title>
+<style>
+:root{--navy:#0B1437;--blue:#1F4FD8;--teal:#19E3C2;--vio:#6a3fe0;--gold:#FFC83D;--bg:#F4F7FF;--mut:#4a5273;--line:#d6dcf0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Inter,system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--navy);padding-bottom:84px}
+h1,h2,h3{font-family:Poppins,Inter,system-ui,sans-serif;margin:.2em 0}
+h2{font-size:1.35rem}h3{font-size:1.05rem}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;font-size:1.1rem;background:none;border:0;color:#fff;cursor:pointer;min-height:44px}
+.pill{background:var(--teal);color:var(--navy);border-radius:99px;padding:2px 12px;font-weight:600;font-size:.85rem}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.mut{color:var(--mut);margin:.2em 0}
+.b{background:var(--gold);color:var(--navy);padding:1px 8px;border-radius:8px}
+.tag{display:inline-block;color:#fff;border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:600}
+.btn{min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.s{background:#fff;color:var(--blue)}
+.btn.g{background:#0a7d4a;border-color:#0a7d4a}
+.btn.r{background:#fff;border-color:#b3261e;color:#b3261e}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b2f8f);color:#fff;border-radius:18px;padding:24px 18px;margin-top:8px}
+.hero p{margin:.4em 0 1em}
+.hero .btn{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.hero .btn.s{background:transparent;color:#fff;border-color:#fff}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bal{font-size:2rem;font-weight:800}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal))}
+label{display:block;font-weight:600;margin-top:10px}
+input,select,textarea{width:100%;min-height:44px;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+textarea{min-height:90px}
+.chips button{min-height:44px;border-radius:99px;border:2px solid var(--blue);background:#fff;color:var(--blue);padding:4px 16px;font:inherit;font-weight:600;cursor:pointer;margin:0 6px 6px 0}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+nav.bot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0;z-index:5}
+nav.bot button{flex:1;min-height:52px;background:none;border:0;font:inherit;color:var(--mut);cursor:pointer}
+nav.bot button[aria-current=page]{color:var(--blue);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.state{font-weight:700}
+#t{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;max-width:92%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#t.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<nav class="bot" id="nv" aria-label="Fő navigáció"></nav>
+<div id="t" role="status" aria-live="polite"></div>
+<noscript>Ehhez a prototípushoz JavaScript szükséges.</noscript>
+<script>
+const CT={S:['🔬','STEM','#1F4FD8'],L:['🤝','Soft skill','#0a7d6c'],H:['🚀','Hybrid','#6a3fe0']};
+const CP=['Problémafelismerés','Rendszerszemlélet','Algoritmikus gondolkodás','Kreativitás','Kritikus gondolkodás','Csapatmunka','Kommunikáció','Önismeret'];
+const MENT=['K. Anna','Nagy Bence'];
+const M=[
+[1,'Bughunter','S','Egyéni',90,30,'Egy hibás 20–40 soros programot kell kijavítanod, és leírnod, hogyan kerested a hibákat.',[2,4],'Javított kód (link/fájl) + 3–5 mondatos hibanapló'],
+[2,'Logikai labirintus','S','Páros',60,25,'Készíts 5 logikai feladványt megoldókulccsal, majd oldd meg egy másik pár feladványait.',[2,5],'Feladatlap + megoldókulcs, a másik pár visszaigazolása'],
+[3,'Tojásmentő mérnökök','S','Csapat (3–4)',120,50,'Tervezz szerkezetet, amely épségben megvéd egy tojást 1–2 méteres esésnél.',[0,5],'Vázlat + videó a próbáról + szerepleírás'],
+[4,'Házi laboratórium','S','Egyéni',60,25,'Végezz el egy biztonságos otthoni kísérletet hipotézissel és magyarázattal.',[0,4],'Fotó/videó + kísérleti lap'],
+[5,'MI-detektív','S','Egyéni',45,20,'Kérdezz egy MI-t, majd ellenőrizd a válaszát 3 megbízható forrásból.',[4,0],'Kérdés, MI-válasz, 3 forráslink, ellenőrzés eredménye'],
+[6,'Mini-óra','L','Egyéni',90,30,'Taníts meg 3–5 társat valamire egy 10 perces mini-órán.',[6,3],'Vázlat + résztvevői visszajelzések + fotó'],
+[7,'Hét nap, hét mondat','L','Egyéni',35,15,'Hét napon át naponta 3 mondat: mi ment jól, mi volt nehéz, mit tanultál magadról.',[7],'3 mondatos összegzés (a napi bejegyzések privátak)'],
+[8,'Osztályprogram-szervezők','L','Csapat (3–5)',180,60,'Szervezz 30 perces közösségi programot az osztálynak.',[5,6],'Programterv + feladatkiosztás + fotó + értékelés'],
+[9,'60 másodperces sztori','L','Páros',90,30,'Készíts 60 mp-es videót vagy plakátsorozatot egy iskolai ügyről.',[3,5],'Kész alkotás + 3 mondat a szerepekről'],
+[10,'Robot a mindennapokra','H','Csapat (4–5)',300,100,'Tervezz robotot egy hétköznapi probléma megoldására.',[1,2,5],'Tervdokumentum + prototípus-bemutató + szerepek'],
+[11,'Startup-pitch 3 percben','H','Csapat (3–4)',240,80,'Találj ki termékötletet, kérdezd meg a célcsoportot, mutasd be 3 percben.',[0,3,6],'Diasor/videó + 5 fős célcsoport-kérdezés'],
+[12,'Iskolai problémavadászat','H','Csapat (3–5)',240,80,'Azonosíts valós iskolai problémát, gyűjts adatot, javasolj megoldást.',[0,1,4],'Rövid jelentés + 10 fős megfigyelés + bemutatás']
+].map(r=>({id:r[0],n:r[1],c:r[2],m:r[3],min:r[4],b:r[5],d:r[6],k:r[7],p:r[8],me:'K. Anna'}));
 
+const S={role:'',v:'land',sel:0,f:'Mind',en:{},led:[],keys:{}};
+[[4,25],[2,25]].forEach(([i,b])=>{S.en[i]={st:'Jutalmazva',txt:'(korábbi teljesítés)'};S.keys[i+':dani']=1;S.led.push({t:M[i-1].n,b})});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mis=id=>M.find(m=>m.id===id);
+const bal=()=>S.led.reduce((a,x)=>a+x.b,0);
+const pend=()=>M.filter(m=>S.en[m.id]&&S.en[m.id].st==='Beküldve').reduce((a,m)=>a+m.b,0);
+let tt;function toast(x){const e=$('#t');e.textContent=x;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)}
+function go(v,id){S.v=v;if(id)S.sel=id;R();window.scrollTo(0,0)}
+function login(r){S.role=r;S.v=r==='s'?'home':r==='m'?'mq':'ad';R()}
+
+/* --- üzleti logika: állapotgép + kettős jóváírás elleni védelem --- */
+function reward(id){
+  const k=id+':dani';
+  if(S.keys[k]){toast('⛔ Blokkolva: erre a vállalásra már van jóváírás (kulcs: '+k+'). Nincs kettős jutalmazás.');return false}
+  S.keys[k]=1;S.led.unshift({t:mis(id).n,b:mis(id).b});S.en[id].st='Jutalmazva';return true;
+}
+function take(id){S.en[id]={st:'Vállalva'};toast('Küldetés vállalva ✔');R()}
+function send(id){
+  const t=$('#tx').value.trim();
+  if(t.length<10){toast('Írd le legalább néhány szóban az igazolást.');return}
+  S.en[id]={st:'Beküldve',txt:t};toast('Beküldve – a mentor ellenőrzi.');R()
+}
+function review(id,ok){
+  const e=S.en[id];
+  if(ok){e.st='Jóváhagyva';if(reward(id))toast('Jóváhagyva, +'+mis(id).b+' B jóváírva ✔')}
+  else{const f=$('#fb'+id).value.trim();if(!f){toast('Visszaküldésnél indoklás kötelező.');return}
+    e.st='Javítandó';e.fb=f;toast('Visszaküldve indoklással.')}
+  R()
+}
+function addM(){
+  const n=$('#an').value.trim(),b=+$('#ab').value;
+  if(!n||!(b>0)){toast('Adj meg nevet és pozitív Budgetet.');return}
+  M.push({id:Math.max(...M.map(m=>m.id))+1,n,c:$('#ac').value,m:'Egyéni',min:60,b,d:'Új küldetés – a leírást a főadmin később kiegészíti.',k:[+$('#ak').value],p:'Link vagy rövid reflexió',me:$('#am').value});
+  toast('Új küldetés közzétéve – kódolás nélkül ✔');R()
+}
+function dup(){
+  const ids=Object.keys(S.en).filter(i=>S.en[i].st==='Jutalmazva');
+  if(!ids.length){toast('Még nincs jutalmazott küldetés.');return}
+  reward(+ids[ids.length-1])
+}
+
+/* --- nézetek --- */
+const card=m=>{const c=CT[m.c],e=S.en[m.id];return `<article class="card"><span class="tag" style="background:${c[2]}">${c[0]} ${c[1]}</span><h3>${esc(m.n)}</h3><p class="mut">${m.m} · ${m.min} perc · <b class="b">${m.b} B</b>${e?' · <span class="state">'+e.st+'</span>':''}</p><button class="btn s" onclick="go('det',${m.id})">Részletek</button></article>`};
+
+function land(){return `<section class="hero"><h1>🚀 MISSIONpossible</h1><p><b>Fedezz fel! Alkoss! Működj együtt! Lépj szintet!</b><br>Vállalj küldetéseket, gyűjts Budgetet (B), és kövesd a fejlődésed.</p>
+<p>Kattintható prototípus – válassz szerepkört:</p>
+<button class="btn" onclick="login('s')">👤 Belépek diákként (Dani)</button>
+<button class="btn s" onclick="login('m')">🛡️ Mentoradmin (K. Anna)</button>
+<button class="btn s" onclick="login('a')">⚙️ Főadmin</button></section>
+<div class="grid"><div class="card"><h3>1 · Vállalj</h3><p class="mut">STEM, soft skill és hybrid küldetések, egyénileg vagy csapatban.</p></div>
+<div class="card"><h3>2 · Igazolj</h3><p class="mut">Add be a teljesítést, a mentor jóváhagyja vagy indoklással visszaküldi.</p></div>
+<div class="card"><h3>3 · Szintet lépsz</h3><p class="mut">Budget jóváírás, kompetenciaprofil, ajánlott következő küldetés.</p></div></div>
+<p class="mut">Demóútvonal: Diák → Küldetések → Bughunter → vállal és beküld → Mentor → visszaküld → Diák javít → Mentor jóváhagy → Budget. Az adatok csak a böngésző memóriájában vannak, frissítésre visszaállnak.</p>`}
+
+function home(){
+  const b=bal(),L=['Újonc','Felfedező','Alkotó','Mester'],lv=Math.min(3,Math.floor(b/50));
+  const act=M.filter(m=>S.en[m.id]&&S.en[m.id].st!=='Jutalmazva');
+  const rec=M.filter(m=>!S.en[m.id]).slice(0,2);
+  return `<h2>Szia, Dani! 👋</h2>
+<div class="card"><div class="bal">💰 ${b} B</div><p class="mut">Szint: <b>${L[lv]}</b>${lv<3?' · következő szintig: '+(50*(lv+1)-b)+' B':''}</p><div class="bar" role="progressbar" aria-valuenow="${lv<3?b%50:50}" aria-valuemin="0" aria-valuemax="50"><i style="width:${lv<3?(b%50)*2:100}%"></i></div></div>
+<h3>Folyamatban</h3>${act.length?act.map(card).join(''):'<p class="mut">Nincs aktív küldetésed. Válassz egyet a katalógusból!</p>'}
+<h3>Ajánlott</h3>${rec.map(card).join('')}`}
+
+function cat(){
+  const fs=['Mind','STEM','Soft skill','Hybrid'];
+  const list=M.filter(m=>S.f==='Mind'||CT[m.c][1]===S.f);
+  return `<h2>Küldetéskatalógus</h2><div class="chips" role="group" aria-label="Szűrés típus szerint">${fs.map(f=>`<button aria-pressed="${S.f===f}" onclick="S.f='${f}';R()">${f}</button>`).join('')}</div>${list.map(card).join('')||'<p>Nincs találat.</p>'}`}
+
+function det(){
+  const m=mis(S.sel),e=S.en[m.id],c=CT[m.c];
+  let act='';
+  if(!e)act=`<button class="btn" onclick="take(${m.id})">Küldetést vállalom</button>`;
+  else if(e.st==='Vállalva'||e.st==='Javítandó')act=`${e.fb?`<div class="card" style="border-color:#b3261e"><b>Mentori visszajelzés:</b><br>${esc(e.fb)}</div>`:''}<label for="tx">Teljesítés igazolása (${esc(m.p)})</label><textarea id="tx">${e.txt?esc(e.txt):''}</textarea><button class="btn" onclick="send(${m.id})">${e.st==='Javítandó'?'Újrabeküldés':'Beküldés'}</button>`;
+  else if(e.st==='Beküldve')act='<p class="state">⏳ Beküldve – a mentori ellenőrzésre vár.</p>';
+  else act=`<p class="state">✅ Teljesítve, a Budget jóváírva.</p>`;
+  return `<button class="btn s" onclick="go('cat')">← Vissza</button>
+<div class="card"><span class="tag" style="background:${c[2]}">${c[0]} ${c[1]}</span><h2>${esc(m.n)} <span class="b">${m.b} B</span></h2><p class="mut">${m.m} · ${m.min} perc · mentor: ${m.me}</p>
+<p>${esc(m.d)}</p><p><b>Fejlesztett kompetenciák:</b> ${m.k.map(i=>CP[i]).join(', ')}</p><p><b>Teljesítés igazolása:</b> ${esc(m.p)}</p>
+<p><b>Állapot:</b> <span class="state">${e?e.st:'Nem vállalt'}</span></p>${act}</div>`}
+
+function bud(){return `<h2>Saját Budget</h2><div class="card"><div class="bal">💰 ${bal()} B</div><p class="mut">Függőben (ellenőrzésre vár): ${pend()} B</p></div>
+<div class="card"><h3>Tranzakciók</h3>${S.led.map(x=>`<div class="row"><span>${esc(x.t)}</span><b class="b">+${x.b} B</b></div>`).join('')}</div>`}
+
+function prof(){
+  const v=CP.map((_,i)=>M.filter(m=>S.en[m.id]&&S.en[m.id].st==='Jutalmazva'&&m.k.includes(i)).reduce((a,m)=>a+m.b,0)),mx=Math.max(...v,1);
+  const lo=v.indexOf(Math.min(...v)),hi=v.indexOf(mx),sug=M.find(m=>!S.en[m.id]&&m.k.includes(lo));
+  return `<h2>Kompetenciaprofilom</h2><div class="card">${CP.map((n,i)=>`<div style="margin:10px 0"><div class="row" style="border:0;padding:0"><span>${n}</span><b>${v[i]} B</b></div><div class="bar" role="img" aria-label="${n}: ${v[i]} B"><i style="width:${v[i]/mx*100}%"></i></div></div>`).join('')}</div>
+<div class="card"><p>💪 <b>Erősséged:</b> ${CP[hi]}</p><p>🌱 <b>Fejlődési terület:</b> ${CP[lo]}</p>${sug?`<p>Javasolt küldetés:</p>${card(sug)}`:''}</div>`}
+
+function mq(){
+  const q=M.filter(m=>m.me==='K. Anna'&&S.en[m.id]&&S.en[m.id].st==='Beküldve');
+  return `<h2>Ellenőrzésre váró beküldések (${q.length})</h2><p class="mut">Csak a hozzád rendelt küldetések látszanak.</p>`+(q.map(m=>`<article class="card"><h3>${esc(m.n)} · Dani</h3><p><b>Elvárás:</b> ${esc(m.p)}</p><p><b>Beküldött igazolás:</b><br>${esc(S.en[m.id].txt)}</p>
+<label for="fb${m.id}">Visszajelzés (visszaküldésnél kötelező)</label><textarea id="fb${m.id}"></textarea>
+<button class="btn g" onclick="review(${m.id},true)">Jóváhagyom</button><button class="btn r" onclick="review(${m.id},false)">Visszaküldöm</button></article>`).join('')||'<div class="card">Nincs ellenőrzésre váró beküldés. 🎉</div>')}
+
+function ad(){
+  const n=Object.values(S.en).filter(e=>e.st==='Beküldve').length;
+  return `<h2>Főadmin – áttekintés</h2>
+<div class="grid"><div class="card"><div class="bal">${M.length}</div>közzétett küldetés</div><div class="card"><div class="bal">${n}</div>ellenőrzésre vár</div><div class="card"><div class="bal">${bal()}</div>kiosztott B</div></div>
+<div class="card"><h3>Új küldetés (újraprogramozás nélkül)</h3>
+<label for="an">Név</label><input id="an">
+<label for="ac">Kategória</label><select id="ac"><option value="S">STEM</option><option value="L">Soft skill</option><option value="H">Hybrid</option></select>
+<label for="ak">Fejlesztett kompetencia</label><select id="ak">${CP.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select>
+<label for="ab">Budgetérték (B)</label><input id="ab" type="number" min="1" value="30">
+<label for="am">Mentoradmin</label><select id="am">${MENT.map(x=>`<option>${x}</option>`).join('')}</select>
+<button class="btn" onclick="addM()">Közzététel</button></div>
+<div class="card"><h3>Küldetések és mentorok</h3>${M.map(m=>`<div class="row"><span>${esc(m.n)} <b class="b">${m.b} B</b></span><select aria-label="Mentor: ${esc(m.n)}" style="max-width:150px" onchange="mis(${m.id}).me=this.value">${MENT.map(x=>`<option${x===m.me?' selected':''}>${x}</option>`).join('')}</select></div>`).join('')}</div>
+<div class="card"><h3>Biztonsági teszt</h3><p class="mut">Megpróbálja még egyszer jóváírni az utolsó jutalmazott küldetést.</p><button class="btn s" onclick="dup()">Kettős jóváírás kipróbálása</button></div>`}
+
+function R(){
+  const r=S.role,v=S.v,V={home,cat,det,bud,prof};
+  $('#app').innerHTML=v==='land'?land():r==='s'?V[v]():r==='m'?mq():ad();
+  $('#hd').innerHTML=`<button class="brand" onclick="go('land');S.role=''">🚀 MISSIONpossible</button>${r?`<span><span class="pill">${{s:'Diák',m:'Mentoradmin',a:'Főadmin'}[r]}</span> <button class="btn s" style="margin:0;padding:4px 12px;background:#fff" onclick="go('land');S.role=''">Szerepváltás</button></span>`:''}`;
+  const N=r==='s'&&v!=='land'?[['home','🏠','Főoldal'],['cat','🧭','Küldetések'],['bud','💰','Budget'],['prof','📊','Profil']]:[];
+  $('#nv').style.display=N.length?'flex':'none';
+  $('#nv').innerHTML=N.map(n=>`<button onclick="go('${n[0]}')" ${(v===n[0]||(v==='det'&&n[0]==='cat'))?'aria-current="page"':''}><div>${n[1]}</div>${n[2]}</button>`).join('');
+}
+R();
+</script>
+</body>
+</html>
